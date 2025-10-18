@@ -1,23 +1,13 @@
 import { InformationLayout } from './InformationLayout';
-import { useEffect, useState } from 'react';
-import { store } from '../store';
-import { EMPTY_FIELD } from '../constants';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectCurrentPlayer, selectIsDraw, selectIsGameEnded } from '../selectors';
+import { resetState } from '../actions/reset-state';
 
 export const InformationContainer = () => {
-	const [currentPlayer, setCurrentPlayer] = useState(
-		() => store.getState().currentPlayer,
-	);
-	const [isDraw, setIsDraw] = useState(() => store.getState().isDraw);
-	const [isGameEnded, setIsGameEnded] = useState(() => store.getState().isGameEnded);
-
-	useEffect(() => {
-		const unsubscribe = store.subscribe(() => {
-			setCurrentPlayer(store.getState().currentPlayer);
-			setIsDraw(store.getState().isDraw);
-			setIsGameEnded(store.getState().isGameEnded);
-		});
-		return unsubscribe;
-	}, []);
+	const dispatch = useDispatch();
+	const currentPlayer = useSelector(selectCurrentPlayer);
+	const isDraw = useSelector(selectIsDraw);
+	const isGameEnded = useSelector(selectIsGameEnded);
 
 	let text;
 
@@ -30,13 +20,7 @@ export const InformationContainer = () => {
 	}
 
 	const startAgain = () => {
-		store.dispatch({ type: 'SET_CURRENT_PLAYER', payload: 'X' });
-		store.dispatch({ type: 'SET_IS_GAME_ENDED', payload: false });
-		store.dispatch({ type: 'SET_IS_DRAW', payload: false });
-		store.dispatch({
-			type: 'SET_FIELD',
-			payload: EMPTY_FIELD,
-		});
+		dispatch(resetState);
 	};
 
 	return <InformationLayout text={text} click={startAgain} />;

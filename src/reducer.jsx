@@ -7,16 +7,18 @@ const initialState = {
 	isGameEnded: false,
 };
 
-export const reducer = (state = initialState, { type, payload }) => {
-	switch (type) {
+export const reducer = (state = initialState, action) => {
+	switch (action.type) {
 		case 'SET_FIELD':
-			return { ...state, field: payload };
+			return { ...state, field: action.payload };
 		case 'SET_CURRENT_PLAYER':
-			return { ...state, currentPlayer: payload };
+			return { ...state, currentPlayer: action.payload };
 		case 'SET_IS_DRAW':
-			return { ...state, isDraw: payload };
+			return { ...state, isDraw: action.payload };
 		case 'SET_IS_GAME_ENDED':
-			return { ...state, isGameEnded: payload };
+			return { ...state, isGameEnded: action.payload };
+		case 'RESET_STATE':
+			return { ...state, ...initialState };
 		default:
 			return state;
 	}
